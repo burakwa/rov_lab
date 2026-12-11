@@ -1,0 +1,33 @@
+[project]
+name = "rov-lab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Burak K.", email = "burakkilnnc@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pydantic>=2.14.4",
+    "pymavlink>=2.4.50",
+    "pyserial>=3.5",
+    "pyyaml>=6.0.4",
+    "scipy>=1.18.1",
+    "ultralytics>=8.4.233",
+]
+
+[project.scripts]
+rov-lab = "rov_lab:main"
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
