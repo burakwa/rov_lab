@@ -5,10 +5,12 @@ from pydantic import ValidationError
 
 from rov_lab.core.config import (
     CameraPreprocessConfig,
+    DetectorConfig,
     SensorRatesConfig,
     load_camera_config,
     load_config,
     load_simulation_config,
+    resolve_project_path,
 )
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
@@ -49,3 +51,24 @@ def test_camera_yaml_yuklenir():
 def test_negatif_red_gain_reddedilir():
     with pytest.raises(ValidationError):
         CameraPreprocessConfig(red_gain=-1)
+
+
+def test_detector_yaml_yuklenir():
+    cfg = load_camera_config(CONFIG_DIR)
+    assert cfg.detection.model.endswith(".pt")
+    assert 0.0 <= cfg.detection.confidence_threshold <= 1.0
+
+
+def test_gecersiz_detector_confidence_reddedilir():
+    with pytest.raises(ValidationError):
+        DetectorConfig(confidence_threshold=1.5)
+
+
+def test_goreli_model_yolu_proje_kokune_gore_cozulur():
+    resolved = resolve_project_path("models/yolo11n.pt")
+    assert resolved == CONFIG_DIR.parent / "models" / "yolo11n.pt"
+
+
+def test_mutlak_model_yolu_degistirilmez(tmp_path):
+    absolute = tmp_path / "model.pt"
+    assert resolve_project_path(absolute) == absolute

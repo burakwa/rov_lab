@@ -13,7 +13,7 @@ from typing import Self
 import cv2
 import numpy as np
 
-from rov_lab.core.config import CONFIG_DIR, CameraSourceConfig
+from rov_lab.core.config import CameraSourceConfig, resolve_project_path
 
 
 class CameraOpenError(RuntimeError):
@@ -80,5 +80,5 @@ def create_frame_source(
 
     path = Path(str(source.path)).expanduser()
     if not path.is_absolute():
-        path = (base_dir or CONFIG_DIR.parent) / path
+        path = (base_dir / path) if base_dir is not None else resolve_project_path(path)
     return OpenCVFrameSource(path)

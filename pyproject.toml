@@ -23,6 +23,7 @@ dependencies = [
 [project.scripts]
 rov-lab = "rov_lab.main:main"
 rov-vision = "rov_lab.vision.demo:main"
+rov-detect = "rov_lab.vision.detect_demo:main"
 
 [build-system]
 requires = ["uv_build>=0.12.8,<0.13.0"]

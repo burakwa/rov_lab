@@ -143,12 +143,28 @@ class CameraPreprocessConfig(BaseModel):
     clahe_tile_size: int = Field(default=8, ge=1)
 
 
+class DetectorConfig(BaseModel):
+    """YOLO hedef tespiti ayarları."""
+
+    model: str = Field(default="models/yolo11n.pt", min_length=1)
+    confidence_threshold: float = Field(default=0.25, ge=0.0, le=1.0)
+
+
 class CameraConfig(BaseModel):
     """camera.yaml'ın kök nesnesi."""
 
     source: CameraSourceConfig = CameraSourceConfig()
     pipeline: CameraPipelineConfig = CameraPipelineConfig()
     preprocess: CameraPreprocessConfig = CameraPreprocessConfig()
+    detection: DetectorConfig = DetectorConfig()
+
+
+def resolve_project_path(path: str | Path) -> Path:
+    """Göreli yolları çalışma dizininden bağımsız olarak proje köküne göre çöz."""
+    resolved = Path(path).expanduser()
+    if resolved.is_absolute():
+        return resolved
+    return CONFIG_DIR.parent / resolved
 
 
 def load_camera_config(config_dir: Path = CONFIG_DIR) -> CameraConfig:

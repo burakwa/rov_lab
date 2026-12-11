@@ -11,3 +11,7 @@ preprocess:
   red_gain: 1.5           # Kırmızı kanal kazancı (su altı mavi baskısını dengeler)
   clahe_clip_limit: 2.0   # CLAHE kontrast sınırı
   clahe_tile_size: 8      # CLAHE yerel pencere boyutu (tile_grid_size)
+
+detection:
+  model: "models/yolo11n.pt"  # YOLO ağırlığı; yoksa Ultralytics otomatik indirir
+  confidence_threshold: 0.25  # Bu eşiğin altındaki tespitler yok sayılır
