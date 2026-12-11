@@ -1,0 +1,26 @@
+world:
+  surface_pressure_pa: 101325.0 # Atmosfer basıncı (Pa)
+  water_density_kg_m3: 1000.0     # Tatlı su; deniz suyu ~1025
+  gravity_m_s2: 9.80665 # Yerçekimi ivmesi (m/s²)
+
+pressure:
+  base_depth_m: 2.0 # Temel derinlik (m)
+  amplitude_m: 0.2 # Salınım genliği (m)
+  period_s: 60.0  # Salınım periyodu (s)
+
+noise:                            
+  pressure_sigma_pa: 50.0 # Basınç sensörü gürültü standard sapması (Pa)
+  gyro_sigma_rad_s: 0.002 # Jiroskop sensörü gürültü standard sapması (rad/s)
+  accel_sigma_m_s2: 0.02 # İvmeölçer sensörü gürültü standard sapması (m/s²)
+  temperature_sigma_c: 0.05 # Sıcaklık sensörü gürültü standard sapması (°C)
+  battery_sigma_v: 0.01 # Pil sensörü gürültü standard sapması (V)
+  battery_sigma_a: 0.05 # Pil sensörü gürültü standard sapması (A)
+
+battery:
+  capacity_ah: 18.0 # Pil kapasitesi (Ah)
+  voltage_full_v: 25.2 # Tam şarjlı pil voltajı (V)            
+  voltage_empty_v: 19.8 # Boş pil voltajı (V)
+  idle_current_a: 1.2 # Boşta akım çekimi (A)
+
+leak:
+  leak_active: false # Sızıntı sensörü etkinleştirme

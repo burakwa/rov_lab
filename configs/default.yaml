@@ -1,0 +1,14 @@
+paths:
+  data_dir: "data"  # Sensör verilerinin kaydedileceği dizin
+  logs_dir: "logs" # Proje çalışma kayıtlarının tutulacağı dizin
+
+logging:
+  level: "INFO"   # Loglama seviyesini belirler (DEBUG, INFO, WARNING, ERROR, CRITICAL)      
+  csv_flush_every: 5    # Kaç satırda bir CSV dosyasının diske yazılacağını belirler
+
+sensors:               
+  pressure_hz: 20.0 # Basınç sensörü örnekleme hızı
+  imu_hz: 100.0    # IMU sensörü örnekleme hızı
+  temperature_hz: 1.0 # Sıcaklık sensörü örnekleme hızı
+  battery_hz: 5.0   # Pil sensörü örnekleme hızı
+  leak_hz: 10.0    # Sızıntı sensörü örnekleme hızı

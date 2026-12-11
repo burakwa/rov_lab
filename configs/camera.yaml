@@ -1,0 +1,8 @@
+source:
+  type: "video"          # "video" (dosya) veya "camera" (webcam)
+  path: "videos/test.mp4" # video dosyası yolu (video) veya kamera cihazı yolu (camera)
+
+pipeline:
+  resize_width: 640 # Giriş görüntüsünün yeniden boyutlandırılacak genişliği
+  resize_height: 480 # Giriş görüntüsünün yeniden boyutlandırılacak yüksekliği
+  measure_fps: true # FPS ölçümünü etkinleştirir
