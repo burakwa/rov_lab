@@ -1,33 +1,46 @@
 from rov_lab.core.clock import SystemClock
-from rov_lab.core.config import load_config
-from rov_lab.core.models import SensorSample, Units
+from rov_lab.core.config import load_config, load_simulation_config
+from rov_lab.sensors.base import SensorBase
+from rov_lab.sensors.battery import BatterySensor
+from rov_lab.sensors.imu import ImuSensor
+from rov_lab.sensors.leak import LeakSensor
+from rov_lab.sensors.pressure import PressureSensor, pressure_to_depth
+from rov_lab.sensors.temperature import TemperatureSensor
 
 
 def main() -> None:
     cfg = load_config()
+    sim = load_simulation_config()
     clock = SystemClock()
 
-    ornek = SensorSample(
-        timestamp_monotonic=clock.now_monotonic(),
-        timestamp_utc=clock.now_utc(),
-        sensor_id="depth_primary",
-        value=2.01,
-        unit=Units.METER,
-        sequence=0,
+    # DIP: hepsi SensorBase — döngü somut tipleri bilmez
+    sensors: list[SensorBase] = [
+        PressureSensor(clock, sim.world, sim.pressure, sim.noise, seed=42),
+        ImuSensor(clock, sim.noise, gravity_m_s2=sim.world.gravity_m_s2, seed=42),
+        TemperatureSensor(
+            clock, sim.noise, base_temp_c=sim.world.water_temp_c, seed=42
+        ),
+        BatterySensor(clock, sim.battery, sim.noise, seed=42),
+        LeakSensor(clock, sim.leak),
+    ]
+
+    print("Sanal sensörler ilk okumalarını yapıyor (frame 0):")
+    for sensor in sensors:
+        for sample in sensor.read():
+            print(
+                f"  {sample.sensor_id:<22} {sample.value:12.3f} {sample.unit:<7} seq={sample.sequence}"
+            )
+
+    # Bölüm 3.1 canlı demo: basınçtan derinlik türetme
+    p = sensors[0].read()[0].value
+    depth = pressure_to_depth(
+        p,
+        sim.world.surface_pressure_pa,
+        sim.world.water_density_kg_m3,
+        sim.world.gravity_m_s2,
     )
-
-    print("Konfigürasyon yüklendi ve doğrulandı:")
-    print(f"  log klasörü  : {cfg.paths.logs_dir}")
-    print(f"  log seviyesi : {cfg.logging.level}")
-    print(f"  pressure_hz  : {cfg.sensors.pressure_hz}")
-    print(f"  imu_hz       : {cfg.sensors.imu_hz}")
-    print("\nAdım 1 tamam — duman testi başarılı.")
-
-    print(f"Konfigürasyon OK (pressure_hz={cfg.sensors.pressure_hz})")
-    print(f"Örnek ölçüm : {ornek}")
-    print(f"ISO zaman   : {ornek.timestamp_utc_iso}")
-    print(f"Bayat mı?   : {ornek.is_stale(clock.now_monotonic(), max_age_s=0.5)}")
-    print("\nAdım 2 tamam — veri sözleşmesi çalışıyor.")
+    print(f"\nBasınç {p:.1f} Pa -> derinlik ≈ {depth:.2f} m")
+    print("\nAdım 3 tamam — sanal sensörler yaşıyor.")
 
 
 if __name__ == "__main__":

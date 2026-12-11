@@ -53,3 +53,57 @@ def load_yaml(path: Path) -> dict:
 def load_config(config_dir: Path = CONFIG_DIR) -> AppConfig:
     """default.yaml yükler, tipli nesneye doğrulayarak çevirir."""
     return AppConfig.model_validate(load_yaml(config_dir / "default.yaml"))
+
+
+class WorldConfig(BaseModel):
+    """Sanal dünyanın fizik sabitleri (Bölüm 3.1)."""
+
+    surface_pressure_pa: float = Field(default=101325.0, gt=0)
+    water_density_kg_m3: float = Field(default=1000.0, gt=0)
+    gravity_m_s2: float = Field(default=9.80665, gt=0)
+    water_temp_c: float = Field(default=18.0, ge=-2, le=40)
+
+
+class PressureScenario(BaseModel):
+    """Sentetik derinlik senaryosu: base + amplitude*sin(2π·t/period)."""
+
+    base_depth_m: float = Field(default=2.0, ge=0)
+    amplitude_m: float = Field(default=0.2, ge=0)
+    period_s: float = Field(default=60.0, gt=0)
+
+
+class NoiseConfig(BaseModel):
+    """Sensör gürültü sigmaları. 0 = gürültüsüz (testlerde kullanılır)."""
+
+    pressure_sigma_pa: float = Field(default=50.0, ge=0)
+    gyro_sigma_rad_s: float = Field(default=0.002, ge=0)
+    accel_sigma_m_s2: float = Field(default=0.02, ge=0)
+    temperature_sigma_c: float = Field(default=0.05, ge=0)
+    battery_sigma_v: float = Field(default=0.01, ge=0)
+    battery_sigma_a: float = Field(default=0.05, ge=0)
+
+
+class BatteryConfig(BaseModel):
+    capacity_ah: float = Field(default=18.0, gt=0)
+    voltage_full_v: float = Field(default=25.2, gt=0)
+    voltage_empty_v: float = Field(default=19.8, gt=0)
+    idle_current_a: float = Field(default=1.2, ge=0)
+
+
+class LeakConfig(BaseModel):
+    leak_active: bool = False
+
+
+class SimulationConfig(BaseModel):
+    """simulation.yaml'ın kök nesnesi."""
+
+    world: WorldConfig = WorldConfig()
+    pressure: PressureScenario = PressureScenario()
+    noise: NoiseConfig = NoiseConfig()
+    battery: BatteryConfig = BatteryConfig()
+    leak: LeakConfig = LeakConfig()
+
+
+def load_simulation_config(config_dir: Path = CONFIG_DIR) -> SimulationConfig:
+    """simulation.yaml yükler ve doğrular."""
+    return SimulationConfig.model_validate(load_yaml(config_dir / "simulation.yaml"))

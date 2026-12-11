@@ -2,6 +2,7 @@ world:
   surface_pressure_pa: 101325.0 # Atmosfer basıncı (Pa)
   water_density_kg_m3: 1000.0     # Tatlı su; deniz suyu ~1025
   gravity_m_s2: 9.80665 # Yerçekimi ivmesi (m/s²)
+  water_temp_c: 18.0 # Su sıcaklığı (°C)
 
 pressure:
   base_depth_m: 2.0 # Temel derinlik (m)
