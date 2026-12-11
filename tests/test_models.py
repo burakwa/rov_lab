@@ -2,19 +2,20 @@ import dataclasses
 from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
+
 from rov_lab.core.models import SensorSample, Units
 
 
 def make_sample(**kwargs) -> SensorSample:
     """Geçerli bir örnek üret; testler yalnızca ilgilendiği alanı ezer."""
-    defaults = dict(
-        timestamp_monotonic=0.0,
-        timestamp_utc=datetime(2026, 12, 11, tzinfo=UTC),
-        sensor_id="depth_primary",
-        value=2.01,
-        unit=Units.METER,
-        sequence=0,
-    )  # mock datalar
+    defaults = {
+        "timestamp_monotonic": 0.0,
+        "timestamp_utc": datetime(2026, 12, 11, tzinfo=UTC),
+        "sensor_id": "depth_primary",
+        "value": 2.01,
+        "unit": Units.METER,
+        "sequence": 0,
+    }  # mock datalar
     defaults.update(kwargs)
     return SensorSample(**defaults)
 

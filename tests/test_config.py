@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
+
 from rov_lab.core.config import SensorRatesConfig, load_config, load_simulation_config
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
