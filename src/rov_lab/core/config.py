@@ -5,6 +5,7 @@ DIP: Alt katmanlar AppConfig nesnesi alır, ham sözlük ile çalışmaz.
 """
 
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, Field
@@ -117,3 +118,39 @@ class SimulationConfig(BaseModel):
 def load_simulation_config(config_dir: Path = CONFIG_DIR) -> SimulationConfig:
     """simulation.yaml yükler ve doğrular."""
     return SimulationConfig.model_validate(load_yaml(config_dir / "simulation.yaml"))
+
+
+class CameraSourceConfig(BaseModel):
+    """Kamera/video kaynağı — webcam indeksi veya dosya yolu."""
+
+    type: Literal["video", "camera"] = "video"
+    path: int | str = "videos/test.mp4"
+
+
+class CameraPipelineConfig(BaseModel):
+    """Kare hattı ayarları."""
+
+    resize_width: int = Field(default=640, gt=0)
+    resize_height: int = Field(default=480, gt=0)
+    measure_fps: bool = True
+
+
+class CameraPreprocessConfig(BaseModel):
+    """Su altı ön işleme parametreleri."""
+
+    red_gain: float = Field(default=1.5, gt=0)
+    clahe_clip_limit: float = Field(default=2.0, gt=0)
+    clahe_tile_size: int = Field(default=8, ge=1)
+
+
+class CameraConfig(BaseModel):
+    """camera.yaml'ın kök nesnesi."""
+
+    source: CameraSourceConfig = CameraSourceConfig()
+    pipeline: CameraPipelineConfig = CameraPipelineConfig()
+    preprocess: CameraPreprocessConfig = CameraPreprocessConfig()
+
+
+def load_camera_config(config_dir: Path = CONFIG_DIR) -> CameraConfig:
+    """camera.yaml yükler ve doğrular."""
+    return CameraConfig.model_validate(load_yaml(config_dir / "camera.yaml"))

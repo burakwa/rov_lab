@@ -3,7 +3,13 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from rov_lab.core.config import SensorRatesConfig, load_config, load_simulation_config
+from rov_lab.core.config import (
+    CameraPreprocessConfig,
+    SensorRatesConfig,
+    load_camera_config,
+    load_config,
+    load_simulation_config,
+)
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
 
@@ -31,3 +37,15 @@ def test_varsayilan_config_calisma_dizininden_bagimsiz(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     cfg = load_config()
     assert cfg.sensors.pressure_hz > 0
+
+
+def test_camera_yaml_yuklenir():
+    cfg = load_camera_config(CONFIG_DIR)
+    assert cfg.source.type in {"video", "camera"}
+    assert cfg.pipeline.resize_width > 0
+    assert cfg.preprocess.red_gain > 0
+
+
+def test_negatif_red_gain_reddedilir():
+    with pytest.raises(ValidationError):
+        CameraPreprocessConfig(red_gain=-1)

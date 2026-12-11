@@ -1,8 +1,13 @@
 source:
-  type: "video"          # "video" (dosya) veya "camera" (webcam)
-  path: "videos/test.mp4" # video dosyası yolu (video) veya kamera cihazı yolu (camera)
+  type: "video"           # "video" (dosya) veya "camera" (webcam)
+  path: "videos/rov.mp4" # video dosyası yolu (video) veya kamera indeksi (camera)
 
 pipeline:
-  resize_width: 640 # Giriş görüntüsünün yeniden boyutlandırılacak genişliği
-  resize_height: 480 # Giriş görüntüsünün yeniden boyutlandırılacak yüksekliği
-  measure_fps: true # FPS ölçümünü etkinleştirir
+  resize_width: 640       # Giriş görüntüsünün yeniden boyutlandırılacak genişliği
+  resize_height: 480      # Giriş görüntüsünün yeniden boyutlandırılacak yüksekliği
+  measure_fps: true       # FPS/gecikme ölçümünü etkinleştirir
+
+preprocess:
+  red_gain: 1.5           # Kırmızı kanal kazancı (su altı mavi baskısını dengeler)
+  clahe_clip_limit: 2.0   # CLAHE kontrast sınırı
+  clahe_tile_size: 8      # CLAHE yerel pencere boyutu (tile_grid_size)
