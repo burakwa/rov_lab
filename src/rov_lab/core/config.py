@@ -3,6 +3,7 @@
 SRP: Bu modül yalnızca YAML okur ve tipli nesne üretir; iş mantığı içermez.
 DIP: Alt katmanlar AppConfig nesnesi alır, ham sözlük ile çalışmaz.
 """
+
 from pathlib import Path
 
 import yaml
@@ -13,18 +14,21 @@ CONFIG_DIR = Path("configs")
 
 class PathsConfig(BaseModel):
     """Veri ve log klasörleri."""
+
     data_dir: Path = Path("data")
     logs_dir: Path = Path("logs")
 
 
 class LoggingConfig(BaseModel):
     """Log ayarları."""
+
     level: str = "INFO"
     csv_flush_every: int = Field(default=5, ge=1)
 
 
 class SensorRatesConfig(BaseModel):
     """Sensör örnekleme frekansları (Hz) — Bölüm 3 tablosunun kod karşılığı."""
+
     pressure_hz: float = Field(default=20.0, gt=0)
     imu_hz: float = Field(default=100.0, gt=0)
     temperature_hz: float = Field(default=1.0, gt=0)
@@ -34,6 +38,7 @@ class SensorRatesConfig(BaseModel):
 
 class AppConfig(BaseModel):
     """Uygulamanın kök konfigürasyon nesnesi."""
+
     paths: PathsConfig = PathsConfig()
     logging: LoggingConfig = LoggingConfig()
     sensors: SensorRatesConfig = SensorRatesConfig()
