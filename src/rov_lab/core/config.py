@@ -9,7 +9,17 @@ from pathlib import Path
 import yaml
 from pydantic import BaseModel, Field
 
-CONFIG_DIR = Path("configs")
+
+def _find_config_dir() -> Path:
+    """Config klasörünü çalışma dizininden bağımsız bul."""
+    for base in Path(__file__).resolve().parents:
+        candidate = base / "configs"
+        if (candidate / "default.yaml").is_file():
+            return candidate
+    return Path("configs")
+
+
+CONFIG_DIR = _find_config_dir()
 
 
 class PathsConfig(BaseModel):

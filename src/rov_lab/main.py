@@ -1,3 +1,5 @@
+import sys
+
 from rov_lab.core.clock import SystemClock
 from rov_lab.core.config import load_config, load_simulation_config
 from rov_lab.filters import LowPassFilter, MedianFilter
@@ -9,7 +11,16 @@ from rov_lab.sensors.pressure import PressureSensor, pressure_to_depth
 from rov_lab.sensors.temperature import TemperatureSensor
 
 
+def _configure_console() -> None:
+    """Farklı kod sayfalarında Unicode çıktısı UnicodeEncodeError vermesin."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def main() -> None:
+    _configure_console()
     load_config()  # default.yaml'ı doğrula (yan etki: eksik/bozuk config erken patlar)
     sim = load_simulation_config()
     clock = SystemClock()

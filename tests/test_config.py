@@ -24,3 +24,10 @@ def test_simulation_yaml_yuklenir():
     sim = load_simulation_config(CONFIG_DIR)
     assert sim.world.gravity_m_s2 > 0
     assert sim.battery.voltage_full_v > sim.battery.voltage_empty_v
+
+
+def test_varsayilan_config_calisma_dizininden_bagimsiz(tmp_path, monkeypatch):
+    # Başka bir klasörden çalıştırılsa bile varsayılan config bulunmalı.
+    monkeypatch.chdir(tmp_path)
+    cfg = load_config()
+    assert cfg.sensors.pressure_hz > 0
